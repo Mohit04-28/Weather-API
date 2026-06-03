@@ -13,6 +13,7 @@ export default function SearchBox() {
     let response = await fetch(`${API_URL}?q=${city}&appid=${API_KEY}&units=metric`);
     let jsoneResponse = await response.json();
     let result = {
+        city: city,
         temp: jsoneResponse.main.temp,
         tempMin: jsoneResponse.main.temp_min,
         tempMax: jsoneResponse.main.temp_max,
